@@ -7,7 +7,7 @@
 //! without rendering internals.
 //!
 //! Wire format for classified errors is one line:
-//!   CODEMAP_FILE_ERROR|{"category":"permission_denied","message":"…","detail":"…"}
+//!   FLEURON_FILE_ERROR|{"category":"permission_denied","message":"…","detail":"…"}
 //! Anything not carrying that sentinel is a legacy string and renders as
 //! before. The `detail` field never goes into primary UI copy.
 
@@ -111,7 +111,7 @@ struct ClassifiedFileError<'a> {
     detail: &'a str,
 }
 
-const SENTINEL: &str = "CODEMAP_FILE_ERROR|";
+const SENTINEL: &str = "FLEURON_FILE_ERROR|";
 
 /// Wrap a classification + user-safe message + technical detail into the wire
 /// payload understood by `src/lib/file-access.ts`.
@@ -219,7 +219,7 @@ mod tests {
             "Fleuron does not have permission to open this folder.",
             "/Users/x/secret (os error 5)",
         );
-        assert!(wrapped.starts_with("CODEMAP_FILE_ERROR|"));
+        assert!(wrapped.starts_with("FLEURON_FILE_ERROR|"));
         let json = wrapped.strip_prefix(SENTINEL).unwrap();
         let parsed: serde_json::Value = serde_json::from_str(json).unwrap();
         assert_eq!(parsed["category"], "permission_denied");
@@ -233,7 +233,7 @@ mod tests {
             "Could not scan that folder.",
             "SQLite whatever /Users/you/stuff",
         );
-        assert!(wrapped.starts_with("CODEMAP_FILE_ERROR|"));
+        assert!(wrapped.starts_with("FLEURON_FILE_ERROR|"));
         assert!(wrapped.contains("\"detail\""));
     }
 }

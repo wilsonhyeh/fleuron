@@ -2,7 +2,7 @@
  * Frontend half of the stable file-failure contract.
  *
  * The Rust command boundary wraps classifyable failures as
- *   CODEMAP_FILE_ERROR|{"category":"…","message":"…","detail":"…"}
+ *   FLEURON_FILE_ERROR|{"category":"…","message":"…","detail":"…"}
  * This module is the ONLY place that sentinel is parsed. Components receive a
  * FileAccessUi object with copy and actions; the technical `detail` string
  * stays available for an expandable "details" disclosure but never renders in
@@ -20,7 +20,7 @@ export type FileAccessCategory =
   | "content_not_downloaded"
   | "invalid_project";
 
-const SENTINEL = "CODEMAP_FILE_ERROR|";
+const SENTINEL = "FLEURON_FILE_ERROR|";
 
 export interface FileAccessUi {
   category: FileAccessCategory;

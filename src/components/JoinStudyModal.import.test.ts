@@ -51,14 +51,14 @@ describe("resolveInterviewForImport", () => {
 });
 
 describe("formatJoinError", () => {
-  it("parses CODEMAP_FILE_ERROR sentinel into friendly message without raw sentinel string", () => {
+  it("parses FLEURON_FILE_ERROR sentinel into friendly message without raw sentinel string", () => {
     const rawError =
-      'CODEMAP_FILE_ERROR|{"category":"permission_denied","message":"Fleuron cannot open this folder because permission was denied.","detail":"os error 13"}';
+      'FLEURON_FILE_ERROR|{"category":"permission_denied","message":"Fleuron cannot open this folder because permission was denied.","detail":"os error 13"}';
     const formatted = formatJoinError(rawError);
     expect(formatted.message).toBe(
       "Fleuron cannot open this folder because permission was denied.",
     );
-    expect(formatted.message).not.toContain("CODEMAP_FILE_ERROR");
+    expect(formatted.message).not.toContain("FLEURON_FILE_ERROR");
     expect(formatted.category).toBe("permission_denied");
     expect(formatted.detail).toBe("os error 13");
   });

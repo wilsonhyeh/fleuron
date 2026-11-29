@@ -123,16 +123,16 @@ insert into auth.users (
 ) values
   ((select uid from test_ids where label = 'A'),
    '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated',
-   'a@codemap.test.local', '', now()),
+   'a@fleuron.test.local', '', now()),
   ((select uid from test_ids where label = 'B'),
    '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated',
-   'b@codemap.test.local', '', now()),
+   'b@fleuron.test.local', '', now()),
   ((select uid from test_ids where label = 'C'),
    '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated',
-   'c@codemap.test.local', '', now()),
+   'c@fleuron.test.local', '', now()),
   ((select uid from test_ids where label = 'D'),
    '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated',
-   'd@codemap.test.local', '', now());
+   'd@fleuron.test.local', '', now());
 
 insert into test_counts
 select 'users', count(*) from auth.users;
@@ -179,7 +179,7 @@ update public.entitlements
 
 -- ── 4. is_entitled self-only predicate ───────────────────────────────────────
 -- Act as A so p_user = auth.uid() is true for A's own checks.
-set local request.jwt.claims = '{"sub":"aaaaaaaa-0000-4000-8000-000000000001","role":"authenticated","email":"a@codemap.test.local"}';
+set local request.jwt.claims = '{"sub":"aaaaaaaa-0000-4000-8000-000000000001","role":"authenticated","email":"a@fleuron.test.local"}';
 set local request.jwt.claim.sub = 'aaaaaaaa-0000-4000-8000-000000000001';
 set role authenticated;
 insert into test_flags values
@@ -202,7 +202,7 @@ select ok(not (select value from test_flags where label = 'expired'),
 -- Seed postgres-owned projects (owner C — the signup-trigger created member is
 -- the auth.uid() at insert time, so imports run under C's claims) with B and A
 -- memberships added by hand where needed, then drive the real RLS/RPC paths as A.
-set local request.jwt.claims = '{"sub":"cccccccc-0000-4000-8000-000000000003","role":"authenticated","email":"c@codemap.test.local"}';
+set local request.jwt.claims = '{"sub":"cccccccc-0000-4000-8000-000000000003","role":"authenticated","email":"c@fleuron.test.local"}';
 set local request.jwt.claim.sub = 'cccccccc-0000-4000-8000-000000000003';
 insert into public.projects (project_id, title, group_key) values
   ('proj-2', 'Synthetic Study Two', 'ABCDE1234'),
@@ -216,7 +216,7 @@ insert into public.project_members (project_id, user_id, coder_name, role) value
 insert into public.project_invites (code, project_id, coder_name, created_by) values
   ('AAAB-3333', 'proj-3', 'Ada B', (select uid from test_ids where label = 'B'));
 
-set local request.jwt.claims = '{"sub":"aaaaaaaa-0000-4000-8000-000000000001","role":"authenticated","email":"a@codemap.test.local"}';
+set local request.jwt.claims = '{"sub":"aaaaaaaa-0000-4000-8000-000000000001","role":"authenticated","email":"a@fleuron.test.local"}';
 set local request.jwt.claim.sub = 'aaaaaaaa-0000-4000-8000-000000000001';
 set role authenticated;
 do $$
@@ -267,7 +267,7 @@ select ok(
 );
 
 -- Protocol-2 write + read on the now-activated study, still as A.
-set local request.jwt.claims = '{"sub":"aaaaaaaa-0000-4000-8000-000000000001","role":"authenticated","email":"a@codemap.test.local"}';
+set local request.jwt.claims = '{"sub":"aaaaaaaa-0000-4000-8000-000000000001","role":"authenticated","email":"a@fleuron.test.local"}';
 set local request.jwt.claim.sub = 'aaaaaaaa-0000-4000-8000-000000000001';
 set role authenticated;
 do $$
@@ -350,7 +350,7 @@ update public.entitlements
    set status = 'inactive', updated_at = now()
  where user_id = (select uid from test_ids where label = 'A');
 
-set local request.jwt.claims = '{"sub":"aaaaaaaa-0000-4000-8000-000000000001","role":"authenticated","email":"a@codemap.test.local"}';
+set local request.jwt.claims = '{"sub":"aaaaaaaa-0000-4000-8000-000000000001","role":"authenticated","email":"a@fleuron.test.local"}';
 set local request.jwt.claim.sub = 'aaaaaaaa-0000-4000-8000-000000000001';
 set role authenticated;
 do $$
@@ -496,7 +496,7 @@ update public.entitlements
    set status = 'active', updated_at = now()
  where user_id = (select uid from test_ids where label = 'A');
 
-set local request.jwt.claims = '{"sub":"aaaaaaaa-0000-4000-8000-000000000001","role":"authenticated","email":"a@codemap.test.local"}';
+set local request.jwt.claims = '{"sub":"aaaaaaaa-0000-4000-8000-000000000001","role":"authenticated","email":"a@fleuron.test.local"}';
 set local request.jwt.claim.sub = 'aaaaaaaa-0000-4000-8000-000000000001';
 set role authenticated;
 do $$
@@ -537,7 +537,7 @@ insert into public.interviews (id, project_id, study_label, segment_count, conte
 insert into public.coded_segments (id, project_id, interview_id, segment_id, code_ids, coder_name) values
   ('cs-p1-1', 'proj-2', 'iv-p1-1', 'seg-p1', '{code-p1-1}', 'Boo');
 
-set local request.jwt.claims = '{"sub":"bbbbbbbb-0000-4000-8000-000000000002","role":"authenticated","email":"b@codemap.test.local"}';
+set local request.jwt.claims = '{"sub":"bbbbbbbb-0000-4000-8000-000000000002","role":"authenticated","email":"b@fleuron.test.local"}';
 set local request.jwt.claim.sub = 'bbbbbbbb-0000-4000-8000-000000000002';
 set role authenticated;
 do $$

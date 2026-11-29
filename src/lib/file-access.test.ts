@@ -11,7 +11,7 @@ import {
 } from "./file-access";
 
 const wrapped = (category: string, message: string, detail: string) =>
-  `CODEMAP_FILE_ERROR|${JSON.stringify({ category, message, detail })}`;
+  `FLEURON_FILE_ERROR|${JSON.stringify({ category, message, detail })}`;
 
 describe("parseFileError", () => {
   it("parses the Rust wire payload", () => {
@@ -34,8 +34,8 @@ describe("parseFileError", () => {
   });
 
   it("returns null for corrupted payload instead of throwing", () => {
-    expect(parseFileError("CODEMAP_FILE_ERROR|{not json")).toBeNull();
-    expect(parseFileError("CODEMAP_FILE_ERROR|{}")).toBeNull();
+    expect(parseFileError("FLEURON_FILE_ERROR|{not json")).toBeNull();
+    expect(parseFileError("FLEURON_FILE_ERROR|{}")).toBeNull();
   });
 });
 

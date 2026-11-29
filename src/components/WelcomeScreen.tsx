@@ -745,7 +745,7 @@ export function WelcomeScreen() {
                 disabled={loading}
                 onClick={handleRestoreBackup}
                 title="Restore a study backup"
-                subtitle="Restore a .fleuronbak or .codemapbak archive"
+                subtitle="Restore a .fleuronbak archive"
               />
             </div>
           ) : (
