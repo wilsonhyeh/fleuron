@@ -2,7 +2,7 @@
 
 > **Collaboration is paused (since Fleuron 2.8.0).** Accounts, shared studies, and sync are turned off, and the app makes no sync connection; it goes online only to check for and download updates. In 2.11.x no account, join, share, or sync control appears anywhere in the app, so nothing in the collaboration sections below can be followed today. They describe how the feature works when it returns.
 
-Current as of **2.11.2**. In-app help covers the same ground: press **Help** on the welcome screen or toolbar, or **`?`** / **Cmd+/** anytime.
+Current as of **2.11.3**. In-app help covers the same ground: press **Help** on the welcome screen or toolbar, or **`?`** / **Cmd+/** anytime.
 
 ---
 

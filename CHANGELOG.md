@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.11.3]
+
+### Fixed
+
+- **Windows: opening Fleuron again after closing it:** closing Fleuron's window on Windows could leave the app running in the background with no window, and opening it again from the desktop shortcut then did nothing until that leftover process was ended. Closing the window now ends the app. Opening Fleuron while it is already running brings the existing window forward, and moves it back onto the screen if it had ended up entirely out of view.
+
+---
+
 ## [2.11.2]
 
 ### Added

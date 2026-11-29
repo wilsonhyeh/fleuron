@@ -8,11 +8,11 @@ release is not ready.
 > All evidence is redacted and synthetic: no real study data, participant text,
 > or account identifiers may be recorded here or in the release notes.
 
-- **Version:** 2.11.2
+- **Version:** 2.11.3
 - **Commit:** pending tag (see git log at release time)
-- **Platform / build:** macOS arm64 debug bundle (`Fleuron.app`, id `study.fleuron.desktop`); Windows unverified
+- **Platform / build:** macOS arm64 debug bundle (`Fleuron.app`, id `study.fleuron.desktop`); Windows 11 arm64 VM with a locally built arm64 binary (close and relaunch only, § 26)
 - **Install verified on:** macOS 27.0.1 (build 26A434), DMG / GUI path — see § 25
-- **Date (last run):** 2026-11-27
+- **Date (last run):** 2026-11-28
 - **Verifier:** implementation agent (source + local stack + packaged-app selftest); **Wilson for every row that needs a real macOS or Windows machine**
 
 ## 1. Offline / accountless local path
@@ -188,3 +188,7 @@ Neither installer has been run against a real release artifact on a real Mac or 
 ## 25. macOS 27.0.1 first install — DMG / GUI path (2.11.2)
 
 - [x] End-to-end **DMG / GUI install** completes on **macOS 27.0.1** (build 26A434): open the downloaded disk image, drag Fleuron into Applications, launch it, and the “Fleuron” Not Opened dialog appears; the grey **Done** leaves the app in Applications, **Open Anyway** clears the Gatekeeper block, and the installed app launches (`Last verified: 2026-11-27 — Wilson's Mac, macOS 27.0.1 build 26A434: full install completed past the Gatekeeper block and the app launches; this validates the disk-image path only, not install-mac.sh or install-windows.ps1`)
+
+## 26. Windows close and relaunch (2.11.3 fix)
+
+- [x] Closing the main window on Windows ends the process, so the desktop shortcut opens Fleuron again, and a second launch raises the existing window (`Last verified: 2026-11-28 — locally built arm64 binary of the 2.11.3 source on a Windows 11 arm64 VM: the pre-fix build was still running 15 s after CloseMainWindow() with no window and a relaunch exited in 259 ms showing nothing; the fixed build exited 134 ms after close, a relaunch showed a window in 268 ms, a second launch raised the minimised window, exit code 0, no crash log, no WER event. The shipped x64 installer is unverified on Windows at tag time`)

@@ -128,3 +128,16 @@ windows installer contract 22/22; release-contract 61/61; workflow-shell clean;
 ps1 ASCII clean; sync-version --check clean; windows mocked suite 68/68 on
 `windows-latest`. No installer has been executed against a real DMG or setup
 file yet; a real macOS and Windows pass is still RELEASE-SMOKE § 24.
+
+## 2026-11-28 — Fleuron 2.11.3: Windows close and relaunch fix
+
+Closing the main window on Windows left a windowless process holding the
+single-instance lock, so the desktop shortcut did nothing until it was killed.
+After the window's close guard approved and destroyed the window, the runtime
+sent `RunEvent::ExitRequested { code: None }`, and the native quit guard in
+`src-tauri/src/lib.rs` held it with `api.prevent_exit()` and prompted a webview
+that no longer existed. Off macOS the guard now lets `code: None` through; the
+single-instance handoff also calls `window_guard::clamp_main_window_to_work_area`.
+Verified with a locally built arm64 binary on a Windows 11 arm64 VM
+(RELEASE-SMOKE § 26); the first Rust compile was CI. No schema change, no
+Supabase migration.
