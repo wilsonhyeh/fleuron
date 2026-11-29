@@ -148,6 +148,7 @@ pub fn run() {
                 let _ = window.show();
                 let _ = window.unminimize();
                 let _ = window.set_focus();
+                window_guard::clamp_main_window_to_work_area(app);
             }
         }))
         .plugin(tauri_plugin_opener::init())
@@ -471,12 +472,20 @@ pub fn run() {
                     window_guard::clamp_main_window_to_work_area(app_handle);
                 }
             }
-            RunEvent::ExitRequested { api, .. } => {
+            RunEvent::ExitRequested { code, api, .. } => {
                 // Native quit guard: same preflight as window close. Forced OS
                 // termination (SIGKILL / RunEvent::Exit) cannot be held — it
                 // stays covered by acknowledged recovery writes only.
+                //
+                // Off macOS, `code: None` comes only from the runtime after the
+                // last window was destroyed, and the main window is destroyed
+                // only once its own close guard approved it. With no window
+                // there is nowhere to show a prompt: holding this exit left a
+                // windowless process that kept the single-instance lock, so
+                // relaunching from the Windows shortcut did nothing.
+                let last_window_closed = cfg!(not(target_os = "macos")) && code.is_none();
                 let state = app_handle.state::<AppState>();
-                if state.take_departure_approval("quit").is_none() {
+                if !last_window_closed && state.take_departure_approval("quit").is_none() {
                     let intent_id = state.request_native_departure("quit");
                     api.prevent_exit();
                     #[cfg(target_os = "macos")]
